@@ -1,0 +1,29 @@
+{
+  "name": "serverviewer",
+  "productName": "ServerViewer",
+  "version": "1.0.2",
+  "description": "Mira y controla tu PC con Windows desde tu Mac",
+  "author": "ServerViewer",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "ELECTRON_RUN_AS_NODE=1 electron --test test/core.test.js",
+    "dist:mac": "electron-builder --mac --config electron-builder.config.js",
+    "dist:win": "ELECTRON_BUILDER_COMPRESSION_LEVEL=5 electron-builder --win --config electron-builder.config.js && node test/win-package.js",
+    "test:e2e": "node test/e2e.js",
+    "vendor": "npm install --prefix vendor --no-save --force --os=win32 --cpu=x64 @koromix/koffi-win32-x64@3.5.1"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/xterm": "^6.0.0",
+    "koffi": "^3.5.1",
+    "node-pty": "^1.1.0",
+    "selfsigned": "^5.5.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  }
+}

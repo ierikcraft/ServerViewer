@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ServerViewer</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src blob: mediastream:; font-src 'self' data:">
+<link rel="stylesheet" href="../../node_modules/@xterm/xterm/css/xterm.css">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="viewer.css"></head>
+<body>
+
+<section id="home">
+  <div class="home-inner">
+    <section id="known">
+      <h1>Tus PCs</h1>
+      <ul id="pcs"></ul>
+      <p id="home-error" class="bad" role="alert"></p>
+    </section>
+    <form id="pair">
+      <h1 id="pair-title"></h1>
+      <p class="soft">Abre ServerViewer en Windows y copia aquí el código que aparece.</p>
+      <input type="text" id="code" aria-label="Código del PC" placeholder="ABCDE-23456" maxlength="14" spellcheck="false" autocomplete="off">
+      <details><summary>¿No lo encuentra? Escribe la dirección del PC</summary>
+        <input type="text" id="address" aria-label="Dirección del PC" placeholder="192.168.1.20" spellcheck="false" autocomplete="off">
+      </details>
+      <button class="main" id="pair-button">Conectar</button>
+      <p id="pair-error" class="bad" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<section id="session" hidden>
+  <header>
+    <div class="who"><span class="led" id="led"></span><strong id="pc-name"></strong><span id="pc-status" class="soft"></span></div>
+    <nav role="tablist">
+      <button role="tab" data-tab="screen">Pantalla</button>
+      <button role="tab" data-tab="files">Archivos</button>
+      <button role="tab" data-tab="terminal">Comandos</button>
+    </nav>
+    <button id="disconnect">Desconectar</button>
+  </header>
+
+  <div id="screen" class="tab">
+    <div class="bar">
+      <button data-key="Win">Inicio</button>
+      <button data-key="Tab" data-mods="alt">Alt+Tab</button>
+      <button data-key="Escape" data-mods="ctrl,shift">Administrador de tareas</button>
+      <span class="grow"></span>
+      <span id="displays"></span>
+      <button id="fullscreen">Pantalla completa</button>
+    </div>
+    <div id="stage">
+      <video id="video" autoplay muted playsinline></video>
+      <textarea id="keys" aria-label="Teclado del PC" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea>
+      <p id="stage-note"></p>
+    </div>
+  </div>
+
+  <div id="files" class="tab" hidden>
+    <aside><h2>Carpetas</h2><ul id="places"></ul><h2>Discos</h2><ul id="drives"></ul></aside>
+    <div class="browser">
+      <div class="bar">
+        <button id="back" aria-label="Atrás" title="Atrás">‹</button>
+        <button id="forward" aria-label="Adelante" title="Adelante">›</button>
+        <button id="up" title="Carpeta superior">Subir nivel</button>
+        <input type="text" id="path" aria-label="Ruta" spellcheck="false">
+        <label class="check"><input type="checkbox" id="hidden-files">Ocultos</label>
+      </div>
+      <div id="listing" tabindex="0" role="listbox" aria-multiselectable="true" aria-label="Archivos">
+        <table><thead><tr>
+          <th><button data-sort="name">Nombre</button></th><th><button data-sort="modified">Modificado</button></th><th><button data-sort="size">Tamaño</button></th>
+        </tr></thead><tbody id="rows"></tbody></table>
+        <p id="files-note" class="soft"></p>
+      </div>
+      <div class="bar foot">
+        <button class="main" id="download">Descargar</button>
+        <button id="rename">Cambiar nombre</button>
+        <button id="trash">Mover a la papelera</button>
+        <span id="selection" class="soft grow"></span>
+        <button id="new-folder">Nueva carpeta</button>
+        <button id="upload">Subir archivos…</button>
+      </div>
+      <div id="transfers" hidden><div class="t-head"><h2>Copias</h2><button class="plain" id="clear">Limpiar</button></div><ul id="transfer-list"></ul></div>
+    </div>
+  </div>
+
+  <div id="terminal" class="tab" hidden><div id="term"></div></div>
+</section>
+
+<dialog id="ask"><form method="dialog">
+  <h2 id="ask-title"></h2><input type="text" id="ask-input"><p id="ask-text" class="soft"></p>
+  <div class="ask-actions"><button value="cancel" formnovalidate>Cancelar</button><button class="main" value="ok" id="ask-ok"></button></div>
+</form></dialog>
+<div id="toast" role="alert" hidden></div>
+
+<script src="../../node_modules/@xterm/xterm/lib/xterm.js"></script>
+<script src="../../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+<script src="viewer.js"></script><script src="viewer-screen.js"></script>
+<script src="viewer-files.js"></script><script src="viewer-terminal.js"></script>
+<script src="viewer-start.js"></script>
+</body></html>

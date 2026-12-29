@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>ServerViewer</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="host.css"></head>
+<body>
+<main>
+  <section class="laptop" aria-labelledby="code-label">
+    <div class="lid">
+      <p id="code-label">Escribe este código en ServerViewer de tu Mac</p>
+      <output id="code"></output>
+      <div class="actions"><button id="copy">Copiar código</button><button id="renew">Cambiar código</button></div>
+    </div>
+    <div class="edge"><span class="led" id="led"></span><span id="status"></span></div>
+  </section>
+  <section class="macs">
+    <h2>Macs con acceso</h2>
+    <p id="none" class="soft">Ninguno todavía. El código deja de valer en cuanto lo usa un Mac, y aparece otro.</p>
+    <ul id="devices"></ul>
+  </section>
+  <section class="settings">
+    <label><input type="checkbox" id="autostart"><span>Abrir al iniciar sesión en Windows<small>Se queda en la bandeja, junto al reloj.</small></span></label>
+    <label><input type="checkbox" id="awake"><span><span id="awake-title"></span><small id="awake-help"></small></span></label>
+    <p id="error" class="bad" role="alert"></p>
+  </section>
+  <footer class="soft" id="address"></footer>
+</main>
+<script src="host.js"></script>
+</body></html>

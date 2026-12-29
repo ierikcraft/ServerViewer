@@ -1,0 +1,17 @@
+main { height: 100%; padding: 22px 24px 14px; display: flex; flex-direction: column; gap: 22px; }
+.lid { background: var(--lid); border-radius: 14px 14px 3px 3px; padding: 30px 20px 24px; text-align: center; }
+#code { display: block; margin: 12px 0 20px; font-size: 41px; line-height: 1.1; font-weight: 650; letter-spacing: .05em; font-variant-numeric: tabular-nums; user-select: text; white-space: nowrap; }
+.actions { display: flex; justify-content: center; gap: 8px; }
+.edge { background: var(--lid-edge); border-radius: 2px 2px 9px 9px; padding: 6px 14px; display: flex; align-items: center; gap: 8px; color: #10201f; font-size: 13px; }
+@media (prefers-color-scheme: dark) { .edge { color: var(--ink); } }
+.edge .led { box-shadow: 0 0 0 2px #0003; }
+h2 { font-size: 15px; font-weight: 650; margin-bottom: 4px; }
+.macs { flex: 1; min-height: 0; overflow-y: auto; }
+ul { list-style: none; margin: 0; padding: 0; }
+li { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+li .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.settings { display: grid; gap: 12px; }
+label { display: flex; gap: 10px; align-items: flex-start; }
+label input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--accent); flex: none; }
+small { display: block; font-size: 13px; color: var(--soft); }
+footer { font-size: 13px; user-select: text; }
